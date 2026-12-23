@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="TikTok Viewer: reproduce videos públicos de TikTok mediante el reproductor oficial.">
+  <title>TikTok Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="TikTok Viewer inicio"><span class="brand-mark">♪</span> TikTok <span>Viewer</span></a>
+      <span class="version">v1.0</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">REPRODUCTOR PÚBLICO</p>
+      <h1>Tus TikToks, <span>en un solo lugar.</span></h1>
+      <p class="subheading">Pega el enlace de un video público para reproducirlo aquí.</p>
+    </section>
+
+    <form id="video-form" class="link-form">
+      <label for="video-url">Enlace de TikTok</label>
+      <div class="input-row">
+        <input id="video-url" name="video-url" type="url" inputmode="url" autocomplete="url"
+          placeholder="https://www.tiktok.com/@usuario/video/..." required>
+        <button type="submit">Ver video <span aria-hidden="true">▶</span></button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Solo se admiten enlaces públicos compatibles de TikTok.</p>
+    </form>
+
+    <section class="player-section" aria-label="Reproductor de TikTok">
+      <div id="player-placeholder" class="placeholder">
+        <div class="placeholder-icon">♪</div>
+        <h2>El video aparecerá aquí</h2>
+        <p>Introduce un enlace público de TikTok arriba.</p>
+      </div>
+      <div id="player-wrap" class="player-wrap" hidden>
+        <iframe id="tiktok-player" title="Reproductor oficial de TikTok"
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share"
+          allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </section>
+
+    <footer>
+      <p>Este proyecto usa el reproductor oficial incrustado de TikTok. No descarga ni almacena videos.</p>
+      <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">Abrir TikTok ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
